@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Detail Mata Kuliah | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="krs">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app">
+    <header class="topbar topbar--compact">
+      <div class="topbar__greet">
+        <a class="back-link" href="krs.html"><i data-icon="arrow-left"></i>Pengisian KRS</a>
+        <h1 class="topbar__title" id="mkNama">Detail Mata Kuliah</h1>
+        <p class="topbar__date" id="mkMeta"></p>
+      </div>
+    </header>
+
+    <main class="main" id="konten">
+      <div class="detail">
+        <section class="card detail__info" aria-labelledby="judulInfo">
+          <h2 class="card__title" id="judulInfo">Tentang mata kuliah</h2>
+          <p class="detail__desc" id="mkDesc"></p>
+          <h3 class="detail__sub">Prasyarat</h3>
+          <ul class="prasyarat" id="mkPrasyarat"></ul>
+          <div class="detail__sks" id="sksInfo"></div>
+        </section>
+
+        <section class="detail__kelas" aria-labelledby="judulKelas">
+          <h2 class="card__title" id="judulKelas" style="margin-bottom: var(--space-3)">Pilih kelas</h2>
+          <ul class="kelas-list" id="kelasList" aria-live="polite"></ul>
+          <a class="btn btn--outline btn--block detail__back" href="krs.html">Kembali ke daftar KRS</a>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/krs-data.js"></script>
+  <script src="js/krs-store.js"></script>
+  <script src="js/krs-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Masuk | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="login">
+    <!-- Identitas kampus: atas di ponsel, kiri di desktop -->
+    <header class="login__hero">
+      <img class="login__logo" src="assets/img/logo-untag.png" alt="Logo Universitas 17 Agustus 1945 Surabaya" width="112" height="114" />
+      <h1 class="login__app">SIAKAD</h1>
+      <p class="login__univ">Universitas 17 Agustus 1945 Surabaya</p>
+      <p class="login__tagline">Sistem Informasi Akademik untuk mengisi KRS, melihat jadwal, presensi, nilai, dan tagihan kuliah dalam satu tempat.</p>
+    </header>
+
+    <!-- Formulir: bawah di ponsel, kanan di desktop -->
+    <main class="login__main">
+      <div class="login__panel">
+        <div class="login__panel-head">
+          <h2>Selamat datang</h2>
+          <p>Masuk menggunakan NIM / NIDN / NIP kamu.</p>
+        </div>
+
+        <div class="alert alert--danger" id="loginAlert" role="alert" hidden>
+          <i data-icon="alert"></i><span>Username atau password salah. Periksa kembali lalu coba lagi.</span>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field" style="margin-top: var(--space-4)">
+            <label class="field__label" for="username">Username</label>
+            <div class="field__control">
+              <i data-icon="user"></i>
+              <input class="input" id="username" name="username" type="text" inputmode="numeric"
+                     placeholder="NIM / NIDN / NIP" autocomplete="username" aria-describedby="usernameError" />
+            </div>
+            <p class="field__error" id="usernameError"><i data-icon="alert"></i><span></span></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="password">Password</label>
+            <div class="field__control">
+              <i data-icon="lock"></i>
+              <input class="input input--has-action" id="password" name="password" type="password"
+                     placeholder="Password" autocomplete="current-password" aria-describedby="passwordError" />
+              <button type="button" class="input-action" id="togglePass" aria-label="Tampilkan password" aria-pressed="false">
+                <i data-icon="eye"></i>
+              </button>
+            </div>
+            <p class="field__error" id="passwordError"><i data-icon="alert"></i><span></span></p>
+          </div>
+
+          <div class="login__row">
+            <button type="button" class="login__forgot" id="forgotBtn">Lupa Password?</button>
+          </div>
+
+          <button type="submit" class="btn btn--accent btn--block" id="submitBtn">
+            <span>Masuk</span><i data-icon="arrow-right"></i>
+          </button>
+        </form>
+
+        <p class="login__hint">Akun demo: <strong>1462400100</strong> / <strong>untag123</strong></p>
+      </div>
+      <footer class="login__footer">&copy; 2026 Universitas 17 Agustus 1945 Surabaya</footer>
+    </main>
+  </div>
+
+  <!-- Dialog lupa password -->
+  <dialog class="dialog" id="forgotDialog" aria-labelledby="forgotTitle">
+    <form class="dialog__body" id="forgotForm" novalidate>
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="forgotTitle">Lupa Password</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Tutup"><i data-icon="x"></i></button>
+      </div>
+      <p class="dialog__text">Masukkan email kampus kamu. Tautan untuk mengatur ulang password akan dikirim ke email tersebut.</p>
+      <div class="field">
+        <label class="field__label" for="email">Email kampus</label>
+        <input class="input" id="email" type="email" inputmode="email" placeholder="nama@untag-sby.ac.id" autocomplete="email" aria-describedby="emailError" />
+        <p class="field__error" id="emailError"><i data-icon="alert"></i><span></span></p>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Kirim tautan</button>
+    </form>
+  </dialog>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Tagihan Keuangan | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="tagihan">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app">
+    <header class="topbar topbar--compact">
+      <div class="topbar__greet">
+        <a class="back-link" href="beranda.html"><i data-icon="arrow-left"></i>Beranda</a>
+        <h1 class="topbar__title">Tagihan Keuangan</h1>
+        <p class="topbar__date">Pembayaran melalui virtual account bank</p>
+      </div>
+    </header>
+
+    <main class="main" id="konten">
+      <div class="tagihan-page">
+        <aside class="tg-side">
+          <section class="card tg-total" id="tgTotal" aria-live="polite"></section>
+          <section class="card tg-help only-desktop" aria-labelledby="judulCara">
+            <h2 class="card__title" id="judulCara">Cara membayar</h2>
+            <ol class="tg-steps">
+              <li>Pilih tagihan, lalu tekan <strong>Bayar</strong>.</li>
+              <li>Salin nomor virtual account.</li>
+              <li>Bayar lewat m-banking, ATM, atau teller.</li>
+              <li>Status berubah menjadi <strong>Lunas</strong> paling lambat 1x24 jam (contoh).</li>
+            </ol>
+          </section>
+        </aside>
+
+        <section class="tg-main" aria-labelledby="judulDaftar">
+          <h2 class="sr-only" id="judulDaftar">Daftar tagihan</h2>
+          <div class="chips tg-filter" role="group" aria-label="Saring tagihan">
+            <button class="chip" type="button" data-filter="belum" aria-pressed="true">Belum lunas</button>
+            <button class="chip" type="button" data-filter="lunas" aria-pressed="false">Lunas</button>
+            <button class="chip" type="button" data-filter="semua" aria-pressed="false">Semua</button>
+          </div>
+          <div id="tgList" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tagihan-store.js"></script>
+  <script src="js/tagihan.js"></script>
+</body>
+</html>

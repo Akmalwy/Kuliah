@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Jadwal Kuliah | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="jadwal">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app">
+    <header class="topbar topbar--compact">
+      <div class="topbar__greet">
+        <h1 class="topbar__title">Jadwal Kuliah</h1>
+        <p class="topbar__date" id="jdSub"></p>
+      </div>
+      <a class="topbar__action" href="presensi.html"><i data-icon="presensi"></i><span>Presensi</span></a>
+    </header>
+
+    <main class="main" id="konten">
+      <div class="card jd-tools">
+        <div class="jd-tools__row">
+          <div class="segmented" role="group" aria-label="Pilih semester">
+            <button type="button" class="segmented__btn" data-semester="ganjil" aria-pressed="true">Ganjil 2026/2027</button>
+            <button type="button" class="segmented__btn" data-semester="genap" aria-pressed="false">Genap 2026/2027</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Pilih tampilan">
+            <button type="button" class="segmented__btn" data-tampilan="harian" aria-pressed="true">Harian</button>
+            <button type="button" class="segmented__btn" data-tampilan="pekanan" aria-pressed="false">Pekanan</button>
+          </div>
+        </div>
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Pilih hari"></div>
+      </div>
+
+      <section id="jdIsi" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/krs-data.js"></script>
+  <script src="js/krs-store.js"></script>
+  <script src="js/akademik.js"></script>
+  <script src="js/jadwal.js"></script>
+</body>
+</html>

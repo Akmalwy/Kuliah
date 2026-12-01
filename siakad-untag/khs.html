@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Kartu Hasil Studi | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="nilai">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app">
+    <header class="topbar topbar--compact">
+      <div class="topbar__greet">
+        <h1 class="topbar__title">Kartu Hasil Studi</h1>
+        <p class="topbar__date" id="khsSub"></p>
+      </div>
+      <button class="topbar__action" type="button" id="cetakBtn"><i data-icon="printer"></i><span>Cetak KHS</span></button>
+    </header>
+
+    <main class="main" id="konten">
+      <div class="print-head">
+        <img src="assets/img/logo-untag.png" alt="" width="56" height="57" />
+        <div>
+          <p><strong>KARTU HASIL STUDI</strong></p>
+          <p>Universitas 17 Agustus 1945 Surabaya</p>
+          <p id="printInfo"></p>
+        </div>
+      </div>
+
+      <div class="card khs-tools no-print">
+        <label class="field__label" for="semesterSelect">Semester</label>
+        <select class="input select" id="semesterSelect"></select>
+      </div>
+
+      <div class="khs">
+        <div class="khs__side">
+          <section class="card khs-sum" aria-labelledby="judulSum" id="khsSum">
+            <h2 class="sr-only" id="judulSum">Ringkasan semester</h2>
+          </section>
+          <section class="card khs-trend no-print" aria-labelledby="judulTren">
+            <h2 class="card__title" id="judulTren">Perkembangan IPS</h2>
+            <div id="trend"></div>
+          </section>
+        </div>
+
+        <section class="card khs__main" aria-labelledby="judulNilai">
+          <div class="card__head">
+            <h2 class="card__title" id="judulNilai">Nilai mata kuliah</h2>
+            <span class="card__subtitle" id="jumlahMk"></span>
+          </div>
+          <div id="nilaiList" aria-live="polite"></div>
+          <details class="skala no-print">
+            <summary>Keterangan nilai huruf (contoh)</summary>
+            <table class="skala__table">
+              <thead><tr><th scope="col">Huruf</th><th scope="col">Nilai angka</th><th scope="col">Mutu</th></tr></thead>
+              <tbody id="skalaBody"></tbody>
+            </table>
+          </details>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/nilai-data.js"></script>
+  <script src="js/khs.js"></script>
+</body>
+</html>

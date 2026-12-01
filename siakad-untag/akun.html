@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Biodata dan Akun | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="akun">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__row">
+        <div class="brand">
+          <img src="assets/img/logo-untag.png" alt="" width="40" height="40" />
+          <div><p class="brand__name">SIAKAD</p><p class="brand__sub">Universitas 17 Agustus 1945</p></div>
+        </div>
+      </div>
+      <div class="topbar__greet">
+        <h1 class="topbar__title">Biodata dan Akun</h1>
+        <p class="topbar__date">Data diri, foto profil, dan keamanan akun</p>
+      </div>
+    </header>
+
+    <main class="main" id="konten">
+      <div class="akun">
+        <section class="card profil" aria-labelledby="nama">
+          <div class="avatar" id="avatar" aria-hidden="true">PS</div>
+          <h2 class="profil__name" id="nama">-</h2>
+          <p class="profil__prodi" id="prodi">-</p>
+          <div class="profil__chips">
+            <span class="badge badge--neutral" id="nim">NIM -</span>
+            <span class="badge badge--success" id="status">-</span>
+          </div>
+          <label class="profil__photo">
+            <input type="file" id="fotoInput" accept="image/png, image/jpeg" />
+            <span class="btn btn--outline btn--sm"><i data-icon="camera"></i>Ubah foto</span>
+          </label>
+          <p class="field__hint">Format JPG atau PNG, maksimal 2 MB</p>
+        </section>
+
+        <section class="card" aria-labelledby="judulAkademik">
+          <h2 class="card__title" id="judulAkademik" style="margin-bottom: var(--space-3)">Informasi Akademik</h2>
+          <dl class="datalist" id="infoAkademik"></dl>
+        </section>
+
+        <section class="card" aria-labelledby="judulPribadi">
+          <h2 class="card__title" id="judulPribadi" style="margin-bottom: var(--space-3)">Informasi Pribadi</h2>
+          <dl class="datalist" id="infoPribadi"></dl>
+        </section>
+
+        <div class="akun__actions">
+          <button class="btn btn--outline" type="button" id="gantiSandiBtn"><i data-icon="key"></i>Ganti kata sandi</button>
+          <button class="btn btn--ghost" type="button" data-logout><i data-icon="logout"></i>Keluar</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Dialog ganti kata sandi (S10: wajib ada galat validasi) -->
+  <dialog class="dialog" id="sandiDialog" aria-labelledby="sandiTitle">
+    <form class="dialog__body" id="sandiForm" novalidate>
+      <div class="dialog__head">
+        <h2 class="dialog__title" id="sandiTitle">Ganti kata sandi</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Tutup"><i data-icon="x"></i></button>
+      </div>
+      <div class="field">
+        <label class="field__label" for="sandiLama">Kata sandi lama</label>
+        <input class="input" id="sandiLama" type="password" autocomplete="current-password" aria-describedby="sandiLamaError" />
+        <p class="field__error" id="sandiLamaError"><i data-icon="alert"></i><span></span></p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="sandiBaru">Kata sandi baru</label>
+        <input class="input" id="sandiBaru" type="password" autocomplete="new-password" aria-describedby="sandiBaruHint sandiBaruError" />
+        <p class="field__hint" id="sandiBaruHint">Minimal 8 karakter, berisi huruf dan angka</p>
+        <p class="field__error" id="sandiBaruError"><i data-icon="alert"></i><span></span></p>
+      </div>
+      <div class="field">
+        <label class="field__label" for="sandiUlang">Ulangi kata sandi baru</label>
+        <input class="input" id="sandiUlang" type="password" autocomplete="new-password" aria-describedby="sandiUlangError" />
+        <p class="field__error" id="sandiUlangError"><i data-icon="alert"></i><span></span></p>
+      </div>
+      <div class="dialog__actions">
+        <button class="btn btn--outline" type="button" data-close>Batal</button>
+        <button class="btn btn--primary" type="submit">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/nilai-data.js"></script>
+  <script src="js/akun.js"></script>
+</body>
+</html>

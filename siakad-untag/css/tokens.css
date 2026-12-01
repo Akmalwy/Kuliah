@@ -1,0 +1,91 @@
+/* =========================================================
+   DESIGN TOKENS - SIAKAD UNTAG Surabaya
+   Semua nilai desain ditulis SEKALI di sini, lalu dipakai
+   lewat namanya di style.css. Jangan menulis angka warna/jarak
+   langsung di komponen (Design to Code, Tahap 3).
+   ========================================================= */
+
+/* Font disimpan lokal: tetap tampil tanpa internet. Lisensi: SIL Open Font License. */
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("../assets/fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 600 700; font-display: swap; }
+
+:root {
+  /* ---------- Warna utama (merah UNTAG), bertingkat ---------- */
+  --color-primary-900: #5e0b0e;
+  --color-primary-700: #8b1418;
+  --color-primary-600: #a81b20;   /* warna utama */
+  --color-primary-500: #c8262c;
+  --color-primary-100: #fdecec;
+  --color-on-primary: #ffffff;
+
+  /* Aksen kuning (tombol Masuk). Teks di atasnya gelap agar kontras lulus. */
+  --color-accent-500: #f6a821;
+  --color-accent-600: #e0931a;
+  --color-on-accent: #1c1c1e;
+
+  /* ---------- Deret abu-abu ---------- */
+  --color-gray-900: #1c1c1e;   /* teks utama */
+  --color-gray-600: #52525b;   /* teks sekunder */
+  --color-gray-500: #71717a;   /* placeholder, ikon nonaktif */
+  --color-gray-300: #d4d4d8;   /* garis tepi */
+  --color-gray-200: #e4e4e7;   /* pemisah */
+  --color-gray-100: #f2f2f4;   /* latar halaman */
+  --color-white: #ffffff;      /* latar kartu */
+
+  /* ---------- Empat warna status ---------- */
+  --color-success: #15803d;  --color-success-bg: #dcfce7;
+  --color-warning: #b45309;  --color-warning-bg: #fef3c7;
+  --color-danger:  #a81b20;  --color-danger-bg:  #fdecec;
+  --color-info:    #1d4ed8;  --color-info-bg:    #dbeafe;
+
+  /* ---------- Tipografi: 1 keluarga, 6 ukuran, teks isi 16px ---------- */
+  --font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-caption: 0.75rem;   /* 12px  label kecil, keterangan */
+  --text-small:   0.875rem;  /* 14px  teks pendukung */
+  --text-body:    1rem;      /* 16px  teks isi */
+  --text-title:   1.25rem;   /* 20px  judul kartu / section */
+  --text-heading: 1.5rem;    /* 24px  judul halaman */
+  --text-display: 2rem;      /* 32px  angka besar, judul login desktop */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* ---------- Skala spasi berbasis 4/8, tidak linear (selisih >= 25%) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ---------- Radius tetap ---------- */
+  --radius-sm: 8px;     /* input, chip kecil */
+  --radius-md: 12px;    /* tombol, kartu */
+  --radius-lg: 20px;    /* dialog, header */
+  --radius-full: 999px; /* badge, avatar */
+
+  /* ---------- Lima tingkat elevasi ---------- */
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --elevation-2: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --elevation-3: 0 4px 12px rgba(0, 0, 0, 0.10);
+  --elevation-4: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --elevation-5: 0 16px 40px rgba(0, 0, 0, 0.18);
+
+  /* ---------- Ukuran tetap ---------- */
+  --touch-target: 44px;       /* minimal area sentuh (pedoman Apple 44pt) */
+  --container-max: 1180px;    /* batas lebar konten (Ward, bab 3) */
+  --sidebar-width: 256px;
+  --rail-width: 88px;
+  --bottom-nav-height: 64px;
+}
+
+/* Breakpoint (ditulis di style.css, mengikuti window size class dari ETS):
+   - dasar   : < 600px   -> ponsel  (1 kolom, navigasi bawah)
+   - 600px   : 600-839px -> tablet  (2 kolom, navigation rail)
+   - 840px   : >= 840px  -> desktop (sidebar, grid 12 kolom)
+   - 1200px  : layar lebar (3 area berdampingan) */

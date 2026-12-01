@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Halaman sementara untuk menu yang belum dibangun (supaya tidak ada jalan buntu) -->
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__row">
+        <a class="back-link" href="beranda.html"><i data-icon="arrow-left"></i>Beranda</a>
+      </div>
+      <div class="topbar__greet">
+        <h1 class="topbar__title" id="judul">-</h1>
+        <p class="topbar__date" id="kode"></p>
+      </div>
+    </header>
+    <main class="main" id="konten">
+      <section class="card placeholder">
+        <div class="state">
+          <div class="state__icon"><i data-icon="tools"></i></div>
+          <p class="state__title">Halaman ini sedang dikembangkan</p>
+          <p class="state__text" id="isi"></p>
+          <a class="btn btn--primary btn--sm" href="beranda.html">Kembali ke Beranda</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script>
+    // Info halaman sesuai arsitektur informasi SIAKAD (ETS). aktif = item navigasi yang disorot.
+    const HALAMAN = {
+      krs:       { judul: "Pengisian KRS", kode: "S03", aktif: "krs", isi: "Daftar mata kuliah, SKS terpilih, penanda bentrok, dan tombol Ajukan." },
+      jadwal:    { judul: "Jadwal Kuliah", kode: "S06", aktif: "jadwal", isi: "Tampilan harian atau pekanan: jam, ruang, dan dosen." },
+      presensi:  { judul: "Presensi", kode: "S07", aktif: "presensi", isi: "Persentase hadir per mata kuliah dan riwayat per pertemuan." },
+      nilai:     { judul: "Kartu Hasil Studi", kode: "S08", aktif: "nilai", isi: "Pilih semester, nilai huruf dan angka, IPS dan IPK." },
+      tagihan:   { judul: "Tagihan Keuangan", kode: "S09", aktif: "tagihan", isi: "Tagihan per jenis, status lunas, dan total belum dibayar." },
+      kuesioner: { judul: "Kuesioner Dosen", kode: "S12", aktif: "kuesioner", isi: "Penilaian dosen pengampu tiap mata kuliah (opsional)." },
+    };
+    const h = HALAMAN[new URLSearchParams(location.search).get("menu")] || HALAMAN.krs;
+    document.body.dataset.page = h.aktif;
+    document.title = `${h.judul} | SIAKAD UNTAG Surabaya`;
+    document.getElementById("judul").textContent = h.judul;
+    document.getElementById("kode").textContent = `Halaman ${h.kode}`;
+    document.getElementById("isi").textContent = `Rencana isi: ${h.isi}`;
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

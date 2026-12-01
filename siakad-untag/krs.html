@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Pengisian KRS | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="krs">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app app--with-bar">
+    <header class="topbar topbar--compact">
+      <div class="topbar__greet">
+        <h1 class="topbar__title">Pengisian KRS</h1>
+        <p class="topbar__date" id="krsSemester"></p>
+      </div>
+      <a class="topbar__action" href="krs-status.html"><i data-icon="krs"></i><span>Status KRS</span></a>
+    </header>
+
+    <main class="main" id="konten">
+      <div class="krs">
+        <section class="krs__list" aria-labelledby="judulDaftar">
+          <div id="krsBanner"></div>
+
+          <div class="card krs__tools">
+            <h2 class="sr-only" id="judulDaftar">Daftar mata kuliah</h2>
+            <div class="field" style="margin-bottom: var(--space-3)">
+              <label class="sr-only" for="cari">Cari mata kuliah</label>
+              <div class="field__control">
+                <i data-icon="search"></i>
+                <input class="input" id="cari" type="search" placeholder="Cari kode atau nama mata kuliah" autocomplete="off" />
+              </div>
+            </div>
+            <div class="chips" role="group" aria-label="Saring mata kuliah">
+              <button class="chip" type="button" data-filter="semua" aria-pressed="true">Semua</button>
+              <button class="chip" type="button" data-filter="Wajib" aria-pressed="false">Wajib</button>
+              <button class="chip" type="button" data-filter="Pilihan" aria-pressed="false">Pilihan</button>
+              <button class="chip" type="button" data-filter="dipilih" aria-pressed="false">Dipilih</button>
+            </div>
+          </div>
+
+          <div id="mkList" aria-live="polite"></div>
+        </section>
+
+        <!-- Ringkasan: panel kanan di desktop, bar bawah di ponsel -->
+        <aside class="krs__summary" aria-labelledby="judulRingkas">
+          <div class="card summary">
+            <h2 class="card__title summary__title" id="judulRingkas">Ringkasan KRS</h2>
+            <div class="summary__sks">
+              <p><strong id="sksDipilih">0</strong> <span>/ <span id="sksBatas">24</span> SKS</span></p>
+              <p class="summary__count" id="mkDipilih">0 mata kuliah</p>
+            </div>
+            <div class="progress" role="progressbar" aria-labelledby="judulRingkas" aria-valuemin="0" id="sksBar">
+              <span class="progress__fill" id="sksFill"></span>
+            </div>
+            <ul class="summary__list" id="summaryList"></ul>
+            <p class="summary__warn" id="wajibInfo" hidden></p>
+            <button class="btn btn--primary btn--block summary__submit" type="button" id="ajukanBtn">Ajukan KRS</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/krs-data.js"></script>
+  <script src="js/krs-store.js"></script>
+  <script src="js/krs.js"></script>
+</body>
+</html>

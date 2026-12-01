@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#8b1418" />
+  <title>Status KRS dan Perwalian | SIAKAD UNTAG Surabaya</title>
+  <link rel="icon" href="assets/img/logo-untag.png" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="krs">
+  <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+  <div class="app">
+    <header class="topbar topbar--compact">
+      <div class="topbar__greet">
+        <a class="back-link" href="krs.html"><i data-icon="arrow-left"></i>Pengisian KRS</a>
+        <h1 class="topbar__title">Status KRS dan Perwalian</h1>
+        <p class="topbar__date" id="stSemester"></p>
+      </div>
+    </header>
+
+    <main class="main" id="konten">
+      <!-- Kop untuk hasil cetak (hanya tampil saat dicetak) -->
+      <div class="print-head">
+        <img src="assets/img/logo-untag.png" alt="" width="56" height="57" />
+        <div>
+          <p><strong>KARTU RENCANA STUDI</strong></p>
+          <p>Universitas 17 Agustus 1945 Surabaya</p>
+          <p id="printInfo"></p>
+        </div>
+      </div>
+
+      <div id="statusArea"></div>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/krs-data.js"></script>
+  <script src="js/krs-store.js"></script>
+  <script src="js/krs-status.js"></script>
+</body>
+</html>
